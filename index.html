@@ -1,0 +1,22 @@
+<div class="row">
+      <div>
+        <label for="format">Output format</label>
+        <select id="format">
+          <option value="image/jpeg">JPEG (.jpg)</option>
+          <option value="image/webp">WebP (.webp)</option>
+          <option value="image/png">PNG (.png)</option>
+        </select>
+      </div>
+      <div>
+        <label for="targetKb">Max size (KB) - optional</label>
+        <input type="number" id="targetKb" min="5" placeholder="e.g. 50" />
+      </div>
+    </div>
+
+    <div class="presets">
+      <span>Quick targets:</span>
+      <button type="button" class="preset-btn" data-kb="50">Under 50 KB</button>
+      <button type="button" class="preset-btn" data-kb="100">Under 100 KB</button>
+      <button type="button" class="preset-btn" data-kb="200">Under 200 KB</button>
+      <button type="button" class="preset-btn clear" data-kb="">Clear</button>
+    </div>
