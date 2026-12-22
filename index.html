@@ -1,22 +1,85 @@
-<div class="row">
-      <div>
-        <label for="format">Output format</label>
-        <select id="format">
-          <option value="image/jpeg">JPEG (.jpg)</option>
-          <option value="image/webp">WebP (.webp)</option>
-          <option value="image/png">PNG (.png)</option>
-        </select>
-      </div>
-      <div>
-        <label for="targetKb">Max size (KB) - optional</label>
-        <input type="number" id="targetKb" min="5" placeholder="e.g. 50" />
-      </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Image Resizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">ImageResizer</span>
+    </div>
+    <span class="badge">100% Private</span>
+  </header>
+
+  <main class="container">
+    <h1>Image Resizer</h1>
+    <p class="subtitle">Easily resize &amp; compress images locally for free — never uploaded.</p>
+
+    <!-- Dashed Blue Drag & Drop Upload Box -->
+    <div id="dropZone" class="drop-zone">
+      <div class="upload-icon">🖼️</div>
+      <label for="upload" class="select-btn">
+        <span>📁</span> Select Image
+      </label>
+      <input type="file" id="upload" accept="image/*" hidden />
+      <p class="drop-hint">or, drag and drop an image here</p>
+      <p class="drop-note">Processed locally in your browser. Zero uploads.</p>
     </div>
 
-    <div class="presets">
-      <span>Quick targets:</span>
-      <button type="button" class="preset-btn" data-kb="50">Under 50 KB</button>
-      <button type="button" class="preset-btn" data-kb="100">Under 100 KB</button>
-      <button type="button" class="preset-btn" data-kb="200">Under 200 KB</button>
-      <button type="button" class="preset-btn clear" data-kb="">Clear</button>
+    <!-- Controls (Shown after an image is selected) -->
+    <div id="controlsPanel" class="controls-panel hidden">
+      <div class="preview-wrap">
+        <img id="preview" alt="Image preview" />
+        <p id="status" class="status"></p>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="width">Width (px)</label>
+          <input type="number" id="width" min="1" placeholder="e.g. 800" />
+        </div>
+        <div>
+          <label for="height">Height (px)</label>
+          <input type="number" id="height" min="1" placeholder="e.g. 600" />
+        </div>
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="keepRatio" checked /> Keep aspect ratio
+      </label>
+
+      <div class="row">
+        <div>
+          <label for="format">Output format</label>
+          <select id="format">
+            <option value="image/jpeg">JPEG (.jpg)</option>
+            <option value="image/webp">WebP (.webp)</option>
+            <option value="image/png">PNG (.png)</option>
+          </select>
+        </div>
+        <div>
+          <label for="targetKb">Max size (KB) - optional</label>
+          <input type="number" id="targetKb" min="5" placeholder="e.g. 50" />
+        </div>
+      </div>
+
+      <div class="presets">
+        <span>Quick targets:</span>
+        <button type="button" class="preset-btn" data-kb="50">Under 50 KB</button>
+        <button type="button" class="preset-btn" data-kb="100">Under 100 KB</button>
+        <button type="button" class="preset-btn" data-kb="200">Under 200 KB</button>
+        <button type="button" class="preset-btn clear" data-kb="">Clear</button>
+      </div>
+
+      <button id="downloadBtn" class="download-btn">Resize &amp; Download</button>
+      <button id="resetBtn" class="reset-btn">Choose Another Image</button>
     </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
